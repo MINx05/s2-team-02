@@ -21,3 +21,4 @@ Live: https://s1-team-rahmah.web.app
 
 | Matric | Role | Shop | Feature | Branch | Folder |
 |2415531|Setup lead|Norazah's Restaurant|Vendor insights|feature-vendor-insights|---|
+|2419127|Member|Lutfi's Personal Kafe|Favourites|feature-favourites|---|
