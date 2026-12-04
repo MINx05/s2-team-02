@@ -1,5 +1,7 @@
 {
   "projects": {
-    "default": "campuseats-2415531"
-  }
+    "default": "s2-team-02"
+  },
+  "targets": {},
+  "etags": {}
 }

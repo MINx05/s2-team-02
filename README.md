@@ -15,7 +15,8 @@ The React Compiler is not enabled on this template because of its impact on dev 
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
 
-## Credit for other vendor shops
+# s2-team-02 . Section 2 . Group 02
 
-1. Al-Khairat Restaurant from 2414181
-2. Hanafi's Kitchen from 2411193
+Live: https://s1-team-rahmah.web.app
+| Matric | Role | Shop | Feature | Branch | Folder |
+|2415531|Setup lead|Norazah's Restaurant|Vendor insights|feature-vendor-insights|---|
