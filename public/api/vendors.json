@@ -349,5 +349,113 @@
         "available": true
       }
     ]
-  }
+  },
+  {
+  "id": "2414181-pizzaparty",
+  "name": "PizzaParty",
+  "location": "WadiBudi, Block A",
+  "openHours": "10:00 am - 10:00 pm",
+  "isOpen": true,
+  "menu": [
+    {
+      "id": "pp-01",
+      "name": "Classic Cheese Pizza",
+      "description": "Classic pizza topped with mozzarella cheese and tomato sauce",
+      "price": 12,
+      "category": "Pizza",
+      "available": true,
+      "popular": true
+    },
+    {
+      "id": "pp-02",
+      "name": "Pepperoni Pizza",
+      "description": "Pizza topped with pepperoni slices, mozzarella cheese and tomato sauce",
+      "price": 15,
+      "category": "Pizza",
+      "available": true,
+      "popular": true
+    },
+    {
+      "id": "pp-03",
+      "name": "Chicken BBQ Pizza",
+      "description": "BBQ chicken pizza with onions, mozzarella cheese and smoky BBQ sauce",
+      "price": 16,
+      "category": "Pizza",
+      "available": true,
+      "popular": true
+    },
+    {
+      "id": "pp-04",
+      "name": "Hawaiian Pizza",
+      "description": "Pizza topped with chicken slices, pineapple and mozzarella cheese",
+      "price": 15,
+      "category": "Pizza",
+      "available": true,
+      "popular": false
+    },
+    {
+      "id": "pp-05",
+      "name": "Spicy Chicken Pizza",
+      "description": "Spicy chicken pizza topped with onions, cheese and chilli sauce",
+      "price": 16,
+      "category": "Pizza",
+      "available": true,
+      "popular": false
+    },
+    {
+      "id": "pp-06",
+      "name": "Chicken Nuggets",
+      "description": "Crispy golden chicken nuggets served with dipping sauce",
+      "price": 5,
+      "category": "Snacks",
+      "available": true,
+      "popular": true
+    },
+    {
+      "id": "pp-07",
+      "name": "Cheesy Wedges",
+      "description": "Crispy potato wedges topped with melted cheese",
+      "price": 6,
+      "category": "Snacks",
+      "available": true,
+      "popular": false
+    },
+    {
+      "id": "pp-08",
+      "name": "French Fries",
+      "description": "Golden crispy fries served with tomato sauce",
+      "price": 4,
+      "category": "Snacks",
+      "available": true,
+      "popular": false
+    },
+    {
+      "id": "pp-09",
+      "name": "Strawberry Lemonade",
+      "description": "Refreshing iced tea with strawberry and lemon",
+      "price": 3,
+      "category": "Drinks",
+      "available": true,
+      "popular": true
+    },
+    {
+      "id": "pp-10",
+      "name": "Chocolate Milkshake",
+      "description": "Creamy chocolate milkshake",
+      "price": 5,
+      "category": "Drinks",
+      "available": true,
+      "popular": false
+    },
+    {
+      "id": "pp-11",
+      "name": "Peanut Butter Milkshake",
+      "description": "Creamy peanut butter milkshake",
+      "price": 5,
+      "category": "Drinks",
+      "available": true,
+      "popular": false
+    }
+  ]
+}
 ]
