@@ -18,5 +18,6 @@ If you are developing a production application, we recommend using TypeScript wi
 # s2-team-02 . Section 2 . Group 02
 
 Live: https://s1-team-rahmah.web.app
+
 | Matric | Role | Shop | Feature | Branch | Folder |
 |2415531|Setup lead|Norazah's Restaurant|Vendor insights|feature-vendor-insights|---|
