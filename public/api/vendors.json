@@ -81,186 +81,365 @@
     ]
   },
   {
-    "id": "2414181-restaurant",
-    "name": "Al-Khairat Restaurant",
-    "location": "WadiBudi, Block A",
-    "openHours": "7:00 am - 10:00 pm",
+    "id": "2419127-kafe-lutfi",
+    "name": "Lutfi's Personal Kafe",
+    "location": "Mahallah Uthman, Block D 2.7c",
+    "openHours": "8:30 am - 10:00 pm",
     "isOpen": true,
     "menu": [
       {
-        "id": "01",
-        "name": "Bubur",
-        "description": "Delicious rice porridge",
-        "price": 6,
+        "id": "2419127-m1",
+        "name": "Nasi Lemak Ayam Berempah",
+        "description": "Fragrant coconut rice served with spiced fried chicken, sambal, boiled egg, and peanuts",
+        "price": 8.5,
         "category": "Rice",
-        "available": true,
-        "popular": false
+        "popular": true,
+        "available": true
       },
       {
-        "id": "02",
-        "name": "Roti Canai",
-        "description": "Flaky and delicious",
-        "price": 1,
-        "category": "Starters",
-        "available": true,
-        "popular": true
+        "id": "2419127-m2",
+        "name": "Mee Goreng Mamak",
+        "description": "Wok fried yellow noodles with tofu, fritters, and bean sprouts in spicy-sweet sauce",
+        "price": 6.5,
+        "category": "Noodles",
+        "popular": true,
+        "available": true
       },
       {
-        "id": "03",
-        "name": "Milkshake",
-        "description": "Creamy and refreshing",
-        "price": 2.5,
-        "category": "Drinks",
-        "available": false,
-        "popular": false
-      },
-      {
-        "id": "04",
-        "name": "Nasi Lemak",
-        "description": "Fragrant coconut rice with sambal and anchovies",
-        "price": 5,
-        "category": "Rice",
-        "available": true,
-        "popular": true
-      },
-      {
-        "id": "05",
-        "name": "Nasi Goreng Kampung",
-        "description": "Traditional fried rice with vegetables and anchovies",
-        "price": 7,
-        "category": "Rice",
-        "available": true,
-        "popular": true
-      },
-      {
-        "id": "06",
-        "name": "Roti Telur",
-        "description": "Crispy flatbread filled with egg",
-        "price": 2.5,
-        "category": "Starters",
-        "available": true,
-        "popular": false
-      },
-      {
-        "id": "07",
-        "name": "Karipap",
-        "description": "Crispy pastry filled with potatoes",
-        "price": 1.5,
-        "category": "Starters",
-        "available": true,
-        "popular": false
-      },
-      {
-        "id": "08",
+        "id": "2419127-m3",
         "name": "Teh Tarik",
-        "description": "Traditional Malaysian pulled milk tea",
-        "price": 2.5,
-        "category": "Drinks",
-        "available": true,
-        "popular": true
-      },
-      {
-        "id": "09",
-        "name": "Milo Ais",
-        "description": "Refreshing iced chocolate malt drink",
-        "price": 3.5,
-        "category": "Drinks",
-        "available": true,
-        "popular": false
-      }
-    ]
-  },
-  {
-    "id": "2411193-restaurant",
-    "name": "Hanafi's Kitchen",
-    "location": "Mahallah Uthman, Block E",
-    "openHours": "8:00 am - 10:00 pm",
-    "isOpen": true,
-    "menu": [
-      {
-        "id": "2411193-1",
-        "name": "Nasi Lemak Ayam",
-        "description": "Coconut rice, fried chicken, sambal and egg",
-        "price": 7,
-        "category": "Rice",
-        "available": true,
-        "popular": true
-      },
-      {
-        "id": "2411193-2",
-        "name": "Nasi Goreng Kampung",
-        "description": "Traditional fried rice with anchovies, vegetables and egg",
-        "price": 6,
-        "category": "Rice",
-        "available": true,
-        "popular": false
-      },
-      {
-        "id": "2411193-3",
-        "name": "Nasi Ayam",
-        "description": "Steamed rice served with chicken and chilli sauce",
-        "price": 7.5,
-        "category": "Rice",
-        "available": true,
-        "popular": true
-      },
-      {
-        "id": "2411193-4",
-        "name": "Mee Goreng",
-        "description": "Fried noodles with vegetables and egg",
-        "price": 5.5,
-        "category": "Noodles",
-        "available": true,
-        "popular": true
-      },
-      {
-        "id": "2411193-5",
-        "name": "Maggi Goreng",
-        "description": "Fried instant noodles with vegetables and egg",
-        "price": 5,
-        "category": "Noodles",
-        "available": true,
-        "popular": false
-      },
-      {
-        "id": "2411193-6",
-        "name": "Milo",
-        "description": "Chilled chocolate malt drink",
+        "description": "Chilled pulled milk tea with rich froth",
         "price": 2.8,
         "category": "Drinks",
-        "available": false,
-        "popular": false
+        "popular": true,
+        "available": true
       },
       {
-        "id": "2411193-7",
-        "name": "Teh Ais",
-        "description": "Malaysian iced milk tea",
+        "id": "2419127-m4",
+        "name": "Roti Canai Banjir",
+        "description": "Two pieces of crispy flatbread drenched in mixed dhal and sambal",
+        "price": 3.5,
+        "category": "Roti",
+        "popular": false,
+        "available": false
+      },
+      {
+        "id": "2419127-m5",
+        "name": "Nasi Goreng Kampung",
+        "description": "Village-style fried rice with anchovies, kangkung and a fried egg",
+        "price": 6,
+        "category": "Rice",
+        "popular": false,
+        "available": true
+      },
+      {
+        "id": "2419127-m6",
+        "name": "Kuey Teow Goreng",
+        "description": "Flat rice noodles stir-fried with prawns, egg and chives",
+        "price": 7,
+        "category": "Noodles",
+        "popular": true,
+        "available": true
+      },
+      {
+        "id": "2419127-m7",
+        "name": "Milo Ais",
+        "description": "Iced chocolate malt drink, extra creamy",
         "price": 2.5,
         "category": "Drinks",
-        "available": true,
-        "popular": false
+        "popular": false,
+        "available": true
       },
       {
-        "id": "2411193-8",
-        "name": "French Fries",
-        "description": "Crispy golden fried potato fries",
-        "price": 4,
-        "category": "Snacks",
-        "available": true,
-        "popular": false
+        "id": "2419127-m8",
+        "name": "Roti Telur",
+        "description": "Crispy flatbread folded around a fluffy egg, served with dhal",
+        "price": 3,
+        "category": "Roti",
+        "popular": false,
+        "available": true
       },
       {
-        "id": "2411193-9",
-        "name": "Chicken Nuggets",
-        "description": "Crispy chicken nuggets served with dipping sauce",
-        "price": 5,
-        "category": "Snacks",
-        "available": true,
-        "popular": false
+        "id": "2419127-m9",
+        "name": "Cendol",
+        "description": "Shaved ice with pandan jelly, red beans, coconut milk and gula Melaka",
+        "price": 3.5,
+        "category": "Dessert",
+        "popular": false,
+        "available": true
       }
     ]
   },
   {
+  "id": "noon-night-cafe",
+  "name": "Noon & Night Café",
+  "location": "Campus",
+  "openHours": "10:00 AM - 10:00 PM",
+  "isOpen": true,
+  "menu": [
+    {
+      "id": "2411193-nn01",
+      "name": "Grilled Chicken Chop",
+      "description": "Grilled chicken served with black pepper sauce and sides.",
+      "price": 18.90,
+      "category": "Western Food",
+      "available": true,
+      "popular": true
+    },
+    {
+      "id": "2411193-nn02",
+      "name": "Spaghetti Carbonara",
+      "description": "Creamy pasta tossed with a rich carbonara-style sauce.",
+      "price": 16.90,
+      "category": "Western Food",
+      "available": true,
+      "popular": false
+    },
+    {
+      "id": "2411193-nn03",
+      "name": "Spaghetti Bolognese",
+      "description": "Spaghetti served with savoury tomato and minced-meat sauce.",
+      "price": 16.90,
+      "category": "Western Food",
+      "available": true,
+      "popular": false
+    },
+    {
+      "id": "2411193-nn04",
+      "name": "Classic Beef Burger",
+      "description": "Beef patty layered with cheese, lettuce and burger sauce.",
+      "price": 17.90,
+      "category": "Western Food",
+      "available": true,
+      "popular": false
+    },
+    {
+      "id": "2411193-nn05",
+      "name": "Fish & Chips",
+      "description": "Crispy battered fish served with fries and tartar sauce.",
+      "price": 19.90,
+      "category": "Western Food",
+      "available": true,
+      "popular": false
+    },
+    {
+      "id": "2411193-nn06",
+      "name": "Chicken Club Sandwich",
+      "description": "Toasted sandwich filled with chicken, vegetables and sauce.",
+      "price": 12.90,
+      "category": "Sandwiches & Wraps",
+      "available": true,
+      "popular": false
+    },
+    {
+      "id": "2411193-nn07",
+      "name": "Tuna Mayo Sandwich",
+      "description": "Tuna mixed with mayonnaise and served between slices of bread.",
+      "price": 10.90,
+      "category": "Sandwiches & Wraps",
+      "available": true,
+      "popular": false
+    },
+    {
+      "id": "2411193-nn08",
+      "name": "Crispy Chicken Wrap",
+      "description": "Crispy chicken with fresh vegetables wrapped in a tortilla.",
+      "price": 13.90,
+      "category": "Sandwiches & Wraps",
+      "available": true,
+      "popular": false
+    },
+    {
+      "id": "2411193-nn09",
+      "name": "Egg Mayo Sandwich",
+      "description": "Creamy egg mayonnaise filling in soft bread.",
+      "price": 9.90,
+      "category": "Sandwiches & Wraps",
+      "available": true,
+      "popular": false
+    },
+    {
+      "id": "2411193-nn10",
+      "name": "French Fries",
+      "description": "Golden, crispy fries served with a dipping sauce.",
+      "price": 7.90,
+      "category": "Snacks & Sides",
+      "available": true,
+      "popular": true
+    },
+    {
+      "id": "2411193-nn11",
+      "name": "Chicken Nuggets",
+      "description": "Bite-sized crispy chicken nuggets.",
+      "price": 9.90,
+      "category": "Snacks & Sides",
+      "available": true,
+      "popular": false
+    },
+    {
+      "id": "2411193-nn12",
+      "name": "Crispy Onion Rings",
+      "description": "Golden onion rings coated in a light crispy batter.",
+      "price": 8.90,
+      "category": "Snacks & Sides",
+      "available": true,
+      "popular": false
+    },
+    {
+      "id": "2411193-nn13",
+      "name": "Garlic Bread",
+      "description": "Toasted bread topped with garlic butter.",
+      "price": 7.90,
+      "category": "Snacks & Sides",
+      "available": true,
+      "popular": false
+    },
+    {
+      "id": "2411193-nn14",
+      "name": "Mozzarella Sticks",
+      "description": "Crispy-coated mozzarella cheese sticks.",
+      "price": 11.90,
+      "category": "Snacks & Sides",
+      "available": true,
+      "popular": false
+    },
+    {
+      "id": "2411193-nn15",
+      "name": "Iced Latte",
+      "description": "Espresso and chilled milk served over ice.",
+      "price": 9.90,
+      "category": "Coffee & Tea",
+      "available": true,
+      "popular": true
+    },
+    {
+      "id": "2411193-nn16",
+      "name": "Iced Americano",
+      "description": "Espresso diluted with chilled water and served over ice.",
+      "price": 8.90,
+      "category": "Coffee & Tea",
+      "available": true,
+      "popular": false
+    },
+    {
+      "id": "2411193-nn17",
+      "name": "Matcha Latte",
+      "description": "Matcha blended with milk for a smooth, earthy drink.",
+      "price": 11.90,
+      "category": "Coffee & Tea",
+      "available": true,
+      "popular": false
+    },
+    {
+      "id": "2411193-nn18",
+      "name": "Hot Cappuccino",
+      "description": "Espresso topped with steamed milk and foam.",
+      "price": 10.90,
+      "category": "Coffee & Tea",
+      "available": true,
+      "popular": false
+    },
+    {
+      "id": "2411193-nn19",
+      "name": "Iced Chocolate",
+      "description": "Chilled chocolate drink topped with a creamy finish.",
+      "price": 9.90,
+      "category": "Coffee & Tea",
+      "available": true,
+      "popular": false
+    },
+    {
+      "id": "2411193-nn20",
+      "name": "Strawberry Soda",
+      "description": "Fizzy strawberry-flavoured drink served chilled.",
+      "price": 7.90,
+      "category": "Refreshing Drinks",
+      "available": true,
+      "popular": false
+    },
+    {
+      "id": "2411193-nn21",
+      "name": "Lemon Iced Tea",
+      "description": "Refreshing iced tea with a citrus lemon flavour.",
+      "price": 6.90,
+      "category": "Refreshing Drinks",
+      "available": true,
+      "popular": false
+    },
+    {
+      "id": "2411193-nn22",
+      "name": "Mango Smoothie",
+      "description": "Blended mango drink with a smooth, fruity texture.",
+      "price": 10.90,
+      "category": "Refreshing Drinks",
+      "available": true,
+      "popular": false
+    },
+    {
+      "id": "2411193-nn23",
+      "name": "Blue Ocean Soda",
+      "description": "Bright blue citrus-style soda served over ice.",
+      "price": 8.90,
+      "category": "Refreshing Drinks",
+      "available": true,
+      "popular": false
+    },
+    {
+      "id": "2411193-nn24",
+      "name": "Fresh Orange Juice",
+      "description": "Fresh-tasting orange juice served chilled.",
+      "price": 8.90,
+      "category": "Refreshing Drinks",
+      "available": true,
+      "popular": false
+    },
+    {
+      "id": "2411193-nn25",
+      "name": "Belgian Waffles",
+      "description": "Warm waffles served with sweet toppings.",
+      "price": 12.90,
+      "category": "Desserts & Pastries",
+      "available": true,
+      "popular": true
+    },
+    {
+      "id": "2411193-nn26",
+      "name": "Chocolate Brownies",
+      "description": "Rich, fudgy chocolate brownie.",
+      "price": 8.90,
+      "category": "Desserts & Pastries",
+      "available": true,
+      "popular": false
+    },
+    {
+      "id": "2411193-nn27",
+      "name": "Blueberry Cheesecake",
+      "description": "Creamy cheesecake with blueberry topping.",
+      "price": 13.90,
+      "category": "Desserts & Pastries",
+      "available": true,
+      "popular": false
+    },
+    {
+      "id": "2411193-nn28",
+      "name": "Butter Croissant",
+      "description": "Flaky pastry with a buttery flavour.",
+      "price": 6.90,
+      "category": "Desserts & Pastries",
+      "available": true,
+      "popular": false
+    },
+    {
+      "id": "2411193-nn29",
+      "name": "Chocolate Lava Cake",
+      "description": "Warm chocolate cake with a soft molten centre.",
+      "price": 12.90,
+      "category": "Desserts & Pastries",
+      "available": true,
+      "popular": false
+    }
+  ]
+},{
   "id": "2414181-pizzaparty",
   "name": "PizzaParty",
   "location": "WadiBudi, Block A",
