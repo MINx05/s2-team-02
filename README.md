@@ -24,3 +24,4 @@ Live: https://s1-team-rahmah.web.app
 |2419127|Member|Lutfi's Personal Kafe|Favourites|feature-favourites|---|
 |2414181|Member|Pizza Party|Rating and reviews|feature-rating-review|---|
 |2411193|Member|Noon & Night Café|Queue estimator|feature-queue-estimator|---|
+|2413929|Member|Pasta Street|Opening hours and sold out|feature-opening-hour-and-sold-out|---|
