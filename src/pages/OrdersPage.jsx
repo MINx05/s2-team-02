@@ -1,10 +1,26 @@
+import { useMemo } from "react";
 import { Link } from "react-router";
 import OrderStatus from "../components/OrderStatus.jsx";
+import { useAuth } from "../hooks/useAuth.js";
 import { useMyOrders } from "../hooks/useMyOrders.js";
+import { useSubscription } from "../hooks/useSubscription.js";
 import OrderActions from "../components/OrderActions.jsx";
+import { OrderReview } from "../features/rating-review/index.js";
+import { subscribeToMyReviews } from "../features/rating-review/reviews.js";
 
 function OrdersPage() {
+  const { user } = useAuth();
   const { orders, loading, error } = useMyOrders();
+  const { data: reviews, loading: reviewsLoading } = useSubscription(
+    subscribeToMyReviews,
+    [user?.uid],
+    [],
+  );
+
+  const reviewsByOrder = useMemo(
+    () => new Map(reviews.map((review) => [review.orderId ?? review.id, review])),
+    [reviews],
+  );
 
   if (loading) {
     return (
@@ -58,6 +74,12 @@ function OrdersPage() {
             <p className="price">RM {order.total.toFixed(2)}</p>
             <OrderStatus status={order.status} />
             {order.status === "Received" && <OrderActions order={order} />}
+            {order.status === "Collected" && !reviewsLoading && (
+              <OrderReview
+                order={order}
+                review={reviewsByOrder.get(order.id) ?? null}
+              />
+            )}
           </li>
         ))}
       </ul>
