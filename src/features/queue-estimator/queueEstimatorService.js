@@ -1,8 +1,5 @@
-// Feature: Queue Estimator · owner 2411193
+// Feature: Queue Estimator - owner 2411193
 // Lets students estimate shop waiting times before ordering.
-
-// Default preparation time for each shop
-export const DEFAULT_PREP_MINUTES = 12;
 
 import { db } from "../../firebase.js";
 import {
@@ -12,6 +9,9 @@ import {
   query,
   where,
 } from "firebase/firestore";
+
+// Default preparation time for each shop
+export const DEFAULT_PREP_MINUTES = 12;
 
 // Listen for a shop's preparation time
 export function subscribeToPrepMinutes(shopId, onData, onError) {
