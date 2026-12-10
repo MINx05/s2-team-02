@@ -546,5 +546,124 @@
       "popular": false
     }
   ]
+} ,
+
+{
+  "id": "2413929-pasta-street",
+  "name": "Pasta Street",
+  "location": "Mahallah Farouq, Block A",
+  "openHours": "12:00 pm - 9:00 pm",
+  "isOpen": true,
+  "menu": [
+    {
+      "id": "2413929-m1",
+      "name": "Spaghetti Aglio Olio",
+      "description": "Classic spaghetti tossed with garlic, olive oil, and a hint of chili for a simple yet flavorful Italian dish.",
+      "price": 10,
+      "category": "Foods",
+       "available": true,
+      "popular": true
+    },
+    {
+      "id": "2413929-m2",
+      "name": "Carbonara Spaghetti",
+      "description": "Creamy spaghetti coated in rich carbonara sauce with a delicious savory flavor.",
+      "price": 10,
+      "category": "Foods",
+      "available": true,
+      "popular": true
+    },
+    {
+      "id": "2413929-m3",
+      "name": "Chicken Bolognese",
+      "description": "Spaghetti served with hearty tomato-based Bolognese sauce and seasoned chicken.",
+      "price": 10,
+      "category": "Foods",
+       "available": true,
+      "popular": false
+    },
+    {
+      "id": "2413929-m4",
+      "name": "Seafood Marinara",
+      "description": "Spaghetti topped with mixed seafood and rich marinara tomato sauce for a delicious taste of the sea.",
+      "price": 11,
+      "category": "Foods",
+       "available": true,
+      "popular": true
+    },
+    {
+      "id": "2413929-m5",
+      "name": "Garlic Bread",
+      "description": "Toasted bread spread with aromatic garlic butter, offering a crispy outside and soft inside.",
+      "price": 6,
+      "category": "Appetizers",
+       "available": true,
+      "popular": true
+    },
+    {
+      "id": "2413929-m6",
+      "name": "French Fries",
+      "description": "Golden and crispy potato fries, perfect as a light snack or side dish.",
+      "price": 5,
+      "category": "Appetizers",
+       "available": true,
+      "popular": false
+    },
+    {
+      "id": "2413929-m7",
+      "name": "Chicken Nuggets",
+      "description": "Bite-sized pieces of tender chicken coated in a crispy golden breadcrumb layer.",
+      "price": 6,
+      "category": "Appetizers",
+       "available": true,
+      "popular": false
+    },
+    {
+      "id": "2413929-m8",
+      "name": "Iced Lemon Tea",
+      "description": "Refreshing chilled tea blended with a light citrus lemon flavor.",
+      "price": 3,
+      "category": "Beverages",
+       "available": true,
+      "popular": true
+    },
+    {
+      "id": "2413929-m9",
+      "name": "Iced Latte",
+      "description": "Smooth espresso combined with chilled milk and served over ice.",
+      "price": 8,
+      "category": "Beverages",
+       "available": true,
+      "popular": false
+    },
+    {
+      "id": "2413929-m10",
+      "name": "Mineral Water",
+      "description": "Clean and refreshing mineral water to keep you hydrated.",
+      "price": 2,
+      "category": "Beverages",
+       "available": true,
+      "popular": false
+    },
+    {
+      "id": "2413929-m11",
+      "name": "Chocolate Brownie",
+      "description": "Rich and moist chocolate brownie with a soft texture and delicious chocolate flavor.",
+      "price": 7,
+      "category": "Desserts",
+       "available": true,
+      "popular": true
+    },
+    {
+      "id": "2413929-m12",
+      "name": "Tiramisu",
+      "description": "Classic Italian dessert featuring layers of coffee-soaked sponge and creamy mascarpone-style filling.",
+      "price": 10,
+      "category": "Desserts",
+       "available": true,
+      "popular": true
+    }
+  ]
 }
+
 ]

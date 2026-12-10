@@ -5,6 +5,7 @@ import { Loading, ErrorMessage } from "../components/Status.jsx";
 import { useAuth } from "../hooks/useAuth.js";
 import { useEffect, useMemo, useState } from "react";
 import { filterMenuByCategory } from "../features.js";
+import { VendorReviews } from "../features/rating-review/index.js";
 
 function VendorPage() {
   const { id } = useParams();
@@ -13,6 +14,18 @@ function VendorPage() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [loadedPreferenceKey, setLoadedPreferenceKey] = useState(null);
   const { vendor, menu, loading, error } = useVendor(id);
+
+  const items = useMemo(() => {
+    if (!vendor) return [];
+
+    const itemsWithVendor = menu.map((item) => ({
+      ...item,
+      vendorName: vendor.name,
+      vendorOwnerUid: vendor.ownerUid ?? null,
+    }));
+
+    return filterMenuByCategory(itemsWithVendor, activeCategory);
+  }, [menu, vendor, activeCategory]);
 
   useEffect(() => {
     if (authLoading) return;
@@ -51,18 +64,6 @@ function VendorPage() {
     return <Loading />;
   }
 
-  const items = useMemo(() => {
-    if (!vendor) return [];
-
-    const itemsWithVendor = menu.map((item) => ({
-      ...item,
-      vendorName: vendor.name,
-      vendorOwnerUid: vendor.ownerUid ?? null,
-    }));
-
-    return filterMenuByCategory(itemsWithVendor, activeCategory);
-  }, [menu, vendor, activeCategory]);
-
   if (loading) return <Loading />;
 
   if (error)
@@ -91,6 +92,7 @@ function VendorPage() {
         activeCategory={activeCategory}
         onCategoryChange={handleCategoryChange}
       />
+      <VendorReviews vendorId={vendor.id} />
     </section>
   );
 }
