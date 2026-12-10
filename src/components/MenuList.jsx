@@ -1,9 +1,11 @@
 import { Link, useLocation } from "react-router";
 import { useCart } from "../hooks/useCart.js";
 import MenuItemCard from "./MenuItemCard.jsx";
+import { Link, useLocation, useParams } from "react-router";
 
 function MenuList({ items, activeCategory = "All", onCategoryChange }) {
   const location = useLocation();
+  const { id: shopId } = useParams();
   const { addToCart } = useCart();
 
   const categories = ["All", "Rice", "Noodles", "Drinks", "Starters", "Snacks"];
@@ -35,7 +37,12 @@ function MenuList({ items, activeCategory = "All", onCategoryChange }) {
       ) : (
         <div className="grid">
           {items.map((item) => (
-            <MenuItemCard key={item.id} item={item} onAdd={addToCart} />
+            <MenuItemCard
+              key={item.id}
+              item={item}
+              onAdd={addToCart}
+              shopId={shopId}
+            />
           ))}
         </div>
       )}
