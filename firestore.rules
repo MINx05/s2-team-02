@@ -14,13 +14,20 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    // The starter app's existing collections stay open while their own
-    // features add rules. Unknown collections are denied by default.
+    // Feature: Opening Hours and Sold Out — admin check for vendor approval
+    function isAdmin() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "admin";
+    }
+
+    // ── Feature: Opening Hours and Sold Out · owner 2413929 ──
     match /vendors/{vendorId} {
-      allow read, write: if true;
+      allow read: if true;
+      allow update: if signedIn() && (shopOwner(vendorId) == request.auth.uid || isAdmin());
+      allow create: if signedIn() && request.resource.data.ownerUid == request.auth.uid;
 
       match /menu/{itemId} {
-        allow read, write: if true;
+        allow read: if true;
+        allow create, update, delete: if signedIn() && shopOwner(vendorId) == request.auth.uid;
       }
     }
 

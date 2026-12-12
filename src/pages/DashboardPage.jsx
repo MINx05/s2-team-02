@@ -6,6 +6,8 @@ import VendorOrders from "../components/VendorOrders.jsx";
 import MenuManager from "../components/MenuManager.jsx";
 import { Loading } from "../components/Status.jsx";
 import { VendorReviews } from "../features/rating-review/index.js";
+// Feature: Opening Hours and Sold Out — vendor hours editor
+import { VendorHoursEditor } from "../features/opening-hours-and-sold-out/index.js";
 
 function DashboardPage() {
   const { user } = useAuth();
@@ -34,6 +36,8 @@ function DashboardPage() {
         Open now
       </label>
       <VendorOrders ownerUid={user.uid} />
+      {/* Feature: Opening Hours and Sold Out — vendor sets opening hours */}
+      <VendorHoursEditor vendor={vendor} />
       <VendorReviews vendorId={vendor.id} canReply />
       <MenuManager vendorId={vendor.id} />
     </section>
