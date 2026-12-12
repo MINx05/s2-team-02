@@ -50,7 +50,11 @@ export function subscribeToOpenOrders(shopId, onData, onError) {
           id: document.id,
           ...document.data(),
         }))
-        .filter((order) => order.status !== "Collected");
+        .filter(
+          (order) =>
+          order.status !== "Collected" &&
+          order.status !== "Ready",
+        );
 
       onData(openOrders);
     },
