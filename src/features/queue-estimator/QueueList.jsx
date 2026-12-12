@@ -4,6 +4,21 @@
 export default function QueueList({ openOrders, estimatedWait }) {
   const queueCount = openOrders.length;
 
+  const formatWaitingTime = (minutes) => {
+    const hours = Math.floor(minutes / 60);
+    const remainingMinutes = minutes % 60;
+
+    if (hours === 0) {
+      return `${minutes} minutes`;
+    }
+
+    if (remainingMinutes === 0) {
+      return `${hours} ${hours === 1 ? "hour" : "hours"}`;
+    }
+
+    return `${hours} ${hours === 1 ? "hour" : "hours"} ${remainingMinutes} minutes`;
+  };
+
   return (
     <section className="queue-list">
       <h3>Queue Information</h3>
@@ -20,7 +35,7 @@ export default function QueueList({ openOrders, estimatedWait }) {
 
       <p>
         Estimated waiting time:{" "}
-        <strong>About {estimatedWait} minutes</strong>
+        <strong>About {formatWaitingTime(estimatedWait)}</strong>
       </p>
     </section>
   );
