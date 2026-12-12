@@ -8,6 +8,7 @@ import { filterMenuByCategory } from "../features.js";
 import { VendorReviews } from "../features/rating-review/index.js";
 // Feature: Opening Hours and Sold Out — live open/closed badge for students
 import { OpenStatusBadge } from "../features/opening-hours-and-sold-out/index.js";
+import QueueEstimator from "../features/queue-estimator/QueueEstimator.jsx";
 
 function VendorPage() {
   const { id } = useParams();
@@ -91,6 +92,7 @@ function VendorPage() {
       </p>
       {/* Feature: Opening Hours and Sold Out — live open/closed status for students */}
       <OpenStatusBadge vendor={vendor} />
+      <QueueEstimator shopId={vendor.id} />
       <MenuList
         items={items}
         activeCategory={activeCategory}
