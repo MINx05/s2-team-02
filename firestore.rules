@@ -22,7 +22,28 @@ service cloud.firestore {
     // ── Feature: Opening Hours and Sold Out · owner 2413929 ──
     match /vendors/{vendorId} {
       allow read: if true;
-      allow update: if signedIn() && (shopOwner(vendorId) == request.auth.uid || isAdmin());
+      allow update: if signedIn()
+        && (
+          isAdmin()
+          || (
+            shopOwner(vendorId) == request.auth.uid
+            && (
+              request.resource.data.diff(resource.data).affectedKeys()
+                .hasOnly(["isOpen"])
+              ||
+                request.resource.data.diff(resource.data).affectedKeys()
+                .hasOnly(["openTime", "closeTime"])
+              ||
+              // ── Feature: Queue Estimator · owner 2411193 ──
+              (
+                request.resource.data.diff(resource.data).affectedKeys()
+                  .hasOnly(["prepMinutes"])
+                && request.resource.data.prepMinutes is int
+                && request.resource.data.prepMinutes > 0
+              )
+            )
+          )
+        );
       allow create: if signedIn() && request.resource.data.ownerUid == request.auth.uid;
 
       match /menu/{itemId} {

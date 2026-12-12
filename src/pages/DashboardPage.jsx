@@ -1,7 +1,11 @@
 import { Link } from "react-router";
 import { useAuth } from "../hooks/useAuth.js";
 import { useSubscription } from "../hooks/useSubscription.js";
-import { subscribeToMyVendor, setVendorOpen } from "../services/vendors.js";
+import {
+  subscribeToMyVendor,
+  setVendorOpen,
+  setVendorPrepMinutes,
+} from "../services/vendors.js";
 import VendorOrders from "../components/VendorOrders.jsx";
 import MenuManager from "../components/MenuManager.jsx";
 import { Loading } from "../components/Status.jsx";
@@ -34,6 +38,23 @@ function DashboardPage() {
           onChange={(e) => setVendorOpen(vendor.id, e.target.checked)}
         />{" "}
         Open now
+      </label>
+      {/* Feature: Queue Estimator · owner 2411193 */}
+      <label>
+        Preparation time (minutes)
+        <input
+          type="number"
+          min="1"
+          step="1"
+          defaultValue={vendor.prepMinutes ?? 12}
+          onBlur={(e) => {
+            const minutes = Number(e.target.value);
+
+            if (Number.isInteger(minutes) && minutes > 0) {
+              setVendorPrepMinutes(vendor.id, minutes);
+            }
+          }}
+        />
       </label>
       <VendorOrders ownerUid={user.uid} />
       {/* Feature: Opening Hours and Sold Out — vendor sets opening hours */}
