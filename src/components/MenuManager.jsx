@@ -3,9 +3,12 @@ import { useSubscription } from "../hooks/useSubscription.js";
 import {
   subscribeToMenu,
   addMenuItem,
-  setItemAvailable,
   deleteMenuItem,
 } from "../services/vendors.js";
+// Feature: Opening Hours and Sold Out · owner 2413929 —
+// one toggle writes BOTH fields: soldOut (feature) and available (starter app)
+import { setItemSoldOut } from "../features/opening-hours-and-sold-out/hours-service.js";
+import { isSoldOut } from "../features/opening-hours-and-sold-out/hours-utils.js";
 
 const EMPTY = {
   name: "",
@@ -50,31 +53,35 @@ function MenuManager({ vendorId }) {
   return (
     <div className="dash-grid">
       <ul className="card cart-list">
-        {menu.map((item) => (
-          <li key={item.id} className="cart-line">
-            <p className="cart-name">
-              {item.name} · RM
-              {Number(item.price).toFixed(2)}
-            </p>
-            <label>
-              <input
-                type="checkbox"
-                checked={item.available}
-                onChange={(e) =>
-                  setItemAvailable(vendorId, item.id, e.target.checked)
-                }
-              />{" "}
-              Available
-            </label>
-            <button
-              type="button"
-              className="link danger"
-              onClick={() => deleteMenuItem(vendorId, item.id)}
-            >
-              Delete
-            </button>
-          </li>
-        ))}
+        {menu.map((item) => {
+          const soldOut = isSoldOut(item);
+          return (
+            <li key={item.id} className="cart-line">
+              <p className="cart-name">
+                {item.name} · RM
+                {Number(item.price).toFixed(2)}
+                {soldOut && <span className="status closed" style={{ marginLeft: "0.5rem", fontSize: "0.75rem" }}>Sold Out</span>}
+              </p>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={!soldOut}
+                  onChange={(e) =>
+                    setItemSoldOut(vendorId, item.id, !e.target.checked)
+                  }
+                />{" "}
+                Available
+              </label>
+              <button
+                type="button"
+                className="link danger"
+                onClick={() => deleteMenuItem(vendorId, item.id)}
+              >
+                Delete
+              </button>
+            </li>
+          );
+        })}
       </ul>
       <form className="card form" onSubmit={handleAdd}>
         <h3>Add an item</h3>
