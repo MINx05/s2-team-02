@@ -1,1 +1,1 @@
-
+What you asked:I ask Claude to assist me develop open hours and sold out features. What AI gave: Claude give me the codes and tell me where to update on main files. What you changed: I change unnecessary feature such as double table and text because of redundancy
