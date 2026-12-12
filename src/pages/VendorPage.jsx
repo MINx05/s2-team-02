@@ -1,3 +1,4 @@
+
 import { Link, useParams } from "react-router";
 import { useVendor } from "../hooks/useVendor.js";
 import MenuList from "../components/MenuList.jsx";
@@ -8,6 +9,7 @@ import { filterMenuByCategory } from "../features.js";
 import { VendorReviews } from "../features/rating-review/index.js";
 // Feature: Opening Hours and Sold Out — live open/closed badge for students
 import { OpenStatusBadge } from "../features/opening-hours-and-sold-out/index.js";
+// Feature: Queue Estimator · owner 2411193
 import QueueEstimator from "../features/queue-estimator/QueueEstimator.jsx";
 
 function VendorPage() {
@@ -92,6 +94,7 @@ function VendorPage() {
       </p>
       {/* Feature: Opening Hours and Sold Out — live open/closed status for students */}
       <OpenStatusBadge vendor={vendor} />
+      {/* Feature: Queue Estimator — estimated waiting time for students */}
       <QueueEstimator shopId={vendor.id} />
       <MenuList
         items={items}
