@@ -624,3 +624,89 @@ a.card:hover {
   padding: 0.3rem 0.8rem;
   font-size: 0.85rem;
 }
+
+/* Rating and reviews */
+.stars {
+  display: inline-flex;
+  gap: 0.1rem;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+.stars .star {
+  color: #d5dbe1;
+}
+.stars .star.on {
+  color: #e8a33d;
+}
+.review-stars {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.review-stars legend {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.25rem;
+}
+.star-btn {
+  background: none;
+  border: 0;
+  padding: 0 0.1rem;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #d5dbe1;
+  cursor: pointer;
+}
+.star-btn.on {
+  color: #e8a33d;
+}
+.review-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+.review-form h4 {
+  margin: 0;
+}
+.review-form label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.review-form textarea {
+  padding: 0.5rem;
+  border: 1px solid #c5cbd3;
+  border-radius: 8px;
+  font: inherit;
+  resize: vertical;
+}
+.review-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.review-item {
+  border-bottom: 1px solid #e4e7eb;
+  padding-bottom: 0.75rem;
+}
+.review-list > li:last-child .review-item {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.review-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.review-item .row {
+  justify-content: flex-start;
+}
+.review-reply {
+  margin-top: 0.4rem;
+  padding-left: 0.6rem;
+  border-left: 3px solid var(--green);
+}

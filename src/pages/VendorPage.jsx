@@ -5,6 +5,9 @@ import { Loading, ErrorMessage } from "../components/Status.jsx";
 import { useAuth } from "../hooks/useAuth.js";
 import { useEffect, useMemo, useState } from "react";
 import { filterMenuByCategory } from "../features.js";
+import { VendorReviews } from "../features/rating-review/index.js";
+// Feature: Opening Hours and Sold Out — live open/closed badge for students
+import { OpenStatusBadge } from "../features/opening-hours-and-sold-out/index.js";
 
 function VendorPage() {
   const { id } = useParams();
@@ -86,11 +89,14 @@ function VendorPage() {
       <p className="muted">
         {vendor.location} · {vendor.openHours}
       </p>
+      {/* Feature: Opening Hours and Sold Out — live open/closed status for students */}
+      <OpenStatusBadge vendor={vendor} />
       <MenuList
         items={items}
         activeCategory={activeCategory}
         onCategoryChange={handleCategoryChange}
       />
+      <VendorReviews vendorId={vendor.id} />
     </section>
   );
 }
