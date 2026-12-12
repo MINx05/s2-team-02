@@ -13,6 +13,7 @@ import RoleRoute from "./components/RoleRoute.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import { AuthProvider } from "./context/AuthProvider.jsx";
 import { lazy } from "react";
+import FavouritesPage from "./features/favourites/FavouritesPage.jsx";
 
 // delete the normal imports of these three pages, and use:
 const DashboardPage = lazy(() => import("./pages/DashboardPage.jsx"));
@@ -34,6 +35,7 @@ function App() {
               <Route element={<ProtectedRoute />}>
                 <Route path="cart" element={<CartPage />} />
                 <Route path="orders" element={<OrdersPage />} />
+                <Route path="favourites" element={<FavouritesPage />} />
                 <Route path="become-vendor" element={<BecomeVendorPage />} />
               </Route>
               <Route element={<RoleRoute roles={["vendor"]} />}>

@@ -2,6 +2,11 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+    
+    // ── Feature: Favourites · owner 2419127 ──
+    match /users/{uid}/favourites/{favId} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
 
     // Shared helper: who owns this shop?
     function shopOwner(shopId) {

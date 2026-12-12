@@ -1,6 +1,7 @@
 import { memo } from "react";
+import FavouriteButton from "../features/favourites/FavouriteButton.jsx";
 
-function MenuItemCard({ item, onAdd }) {
+function MenuItemCard({ item, onAdd, shopId }) {
   return (
     <article className="card menu-card">
       <div className="thumb" aria-hidden="true">
@@ -17,6 +18,7 @@ function MenuItemCard({ item, onAdd }) {
       >
         {item.available ? "Add to cart" : "Sold out"}
       </button>
+      <FavouriteButton shopId={shopId} item={item} />
     </article>
   );
 }
