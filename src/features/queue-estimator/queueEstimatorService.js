@@ -18,9 +18,16 @@ export function subscribeToPrepMinutes(shopId, onData, onError) {
   return onSnapshot(
     doc(db, "vendors", shopId),
     (snapshot) => {
-      const prepMinutes = snapshot.exists()
-        ? snapshot.data().prepMinutes ?? DEFAULT_PREP_MINUTES
-        : DEFAULT_PREP_MINUTES;
+      const storedPrepMinutes = snapshot.exists()
+        ? snapshot.data().prepMinutes
+        : null;
+
+      const prepMinutes =
+        typeof storedPrepMinutes === "number" &&
+        Number.isFinite(storedPrepMinutes) &&
+        storedPrepMinutes > 0
+          ? storedPrepMinutes
+          : DEFAULT_PREP_MINUTES;
 
       onData(prepMinutes);
     },
