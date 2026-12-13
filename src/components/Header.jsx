@@ -24,6 +24,7 @@ function Header() {
         {role === "admin" && <NavLink to="/admin">Admin</NavLink>}
         {role === "student" && <NavLink to="/become-vendor">Sell food</NavLink>}
         <NavLink to="/orders">My Orders</NavLink>
+        {user && <NavLink to="/favourites">Favourites</NavLink>}
         <NavLink to="/cart" className="cart">
           Cart <span className="badge">{count}</span>
         </NavLink>
