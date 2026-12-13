@@ -19,3 +19,10 @@ What you changed: I change unnecessary feature such as double table and text bec
 - What I asked for: Guide how to build vendor insights feature while keeping the current code.
 - What I kept, changed or rejected, and why: Add new files in src/features/vendor-insights and changed some of the codes in orders.js, VendorOrders.jsx and DashboardPage.jsx.
 - One thing the AI got wrong and how I fixed it: AI changed the variable's name with other name. I keep the current variable's name.
+
+## 2414181 Ratings & Review
+
+- Tool(s): Deepseek
+- What I asked for: Guide me on how to build the Ratings & Reviews feature while keeping the existing code.
+- What I kept, changed or rejected, and why:Added new files in src/features/ratings-reviews and modified the necessary existing codes to integrate the Ratings & Reviews feature into CampusEats.
+- One thing the AI got wrong and how I fixed it: DeepSeek initially suggested changes that affected existing code. I reviewed the suggestions and modified them to avoid breaking the current vendor and order functionality because it is getting heavier and more complex.
