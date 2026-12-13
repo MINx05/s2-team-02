@@ -710,3 +710,129 @@ a.card:hover {
   padding-left: 0.6rem;
   border-left: 3px solid var(--green);
 }
+
+
+
+
+/* Feature: Queue Estimator · owner 2411193 */
+
+/* Side-by-side dashboard settings */
+.dashboard-settings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.dashboard-open-setting,
+.prep-time-card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid #e4e7eb;
+  border-radius: var(--radius);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.dashboard-open-setting h3 {
+  margin-top: 0;
+}
+
+.prep-time-card {
+  border-left: 4px solid var(--green);
+}
+
+.prep-time-info h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.1rem;
+}
+
+.prep-time-info p {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.prep-time-card label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Preparation time input and button */
+.prep-time-controls {
+  display: flex;
+  align-items: stretch;
+  gap: 0.75rem;
+}
+
+.prep-time-input {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  box-sizing: border-box;
+  padding: 0.7rem;
+  margin-bottom: 0;
+  border: 1px solid #c5cbd3;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.prep-time-input:focus {
+  outline: 2px solid var(--green);
+  border-color: var(--green);
+}
+
+.prep-time-save-button {
+  width: auto;
+  flex-shrink: 0;
+  white-space: nowrap;
+  box-sizing: border-box;
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--green);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.prep-time-save-button:hover {
+  background: #00534b;
+}
+
+.prep-time-save-button:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.prep-time-message {
+  margin: 0.75rem 0 0;
+  color: var(--green);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Stack cards on smaller screens */
+@media (max-width: 700px) {
+  .dashboard-settings-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .prep-time-controls {
+    flex-direction: column;
+  }
+
+  .prep-time-save-button {
+    width: 100%;
+  }
+}
