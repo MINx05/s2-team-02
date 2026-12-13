@@ -53,6 +53,7 @@ export function subscribeToMyOrders(uid, onData, onError) {
     q,
     (snapshot) => {
       const orders = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+
       // newest first; sorted here because where() + orderBy() on another field needs an index
       orders.sort(
         (a, b) =>
@@ -77,11 +78,9 @@ export function cancelOrder(orderId) {
 
 export const STATUSES = ["Received", "Preparing", "Ready", "Collected"];
 
-export function subscribeToVendorOrders(ownerUid, onData, onError) {
-  const q = query(
-    collection(db, "orders"),
-    where("vendorOwnerUid", "==", ownerUid),
-  );
+// 2415531 - Feature: Vendor Insights - change ownerUid to vendorId in subscribeToVendorOrders function parameter and query
+export function subscribeToVendorOrders(vendorId, onData, onError) {
+  const q = query(collection(db, "orders"), where("vendorId", "==", vendorId));
 
   return onSnapshot(
     q,
