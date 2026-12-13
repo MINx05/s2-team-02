@@ -5,10 +5,11 @@ import {
   STATUSES,
 } from "../services/orders.js";
 
-function VendorOrders({ ownerUid }) {
+// 2415531 - Feature: Vendor Insights - change ownerUid to vendorId in VendorOrders function parameter and subscribeToVendorOrders call parameter
+function VendorOrders({ vendorId }) {
   const { data: orders } = useSubscription(
     subscribeToVendorOrders,
-    [ownerUid],
+    [vendorId],
     [],
   );
   const active = orders.filter((o) => o.status !== "Collected");
@@ -18,8 +19,6 @@ function VendorOrders({ ownerUid }) {
       <h3>Incoming orders ({active.length})</h3>
       <ul className="cart-list">
         {active.map((order) => {
-          // TODO 3: const next = the status AFTER order.status in STATUSES
-          // Hint: STATUSES[STATUSES.indexOf(order.status) + 1]
           const next = STATUSES[STATUSES.indexOf(order.status) + 1];
 
           return (

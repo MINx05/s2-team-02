@@ -7,4 +7,15 @@
 - What I kept, changed or rejected, and why: I pasted my own repo files so the code matched them, then I changed it to use my useAuth and useCart hooks, react-router and the vendor/:id route, passed shopId into MenuItemCard, added the route in App.jsx and the nav link in Header.jsx.
 - One thing the AI got wrong and how I fixed it: I fixed a duplicate-import error in MenuList.jsx myself.
 
-What you asked:I ask Claude to assist me develop open hours and sold out features. What AI gave: Claude give me the codes and tell me where to update on main files. What you changed: I change unnecessary feature such as double table and text because of redundancy
+## 2413929 Opening hours and sold out
+
+What you asked: I ask Claude to assist me develop open hours and sold out features.
+What AI gave: Claude give me the codes and tell me where to update on main files.
+What you changed: I change unnecessary feature such as double table and text because of redundancy
+
+## 2415531 Vendor insights
+
+- Tool(s): Copilot in VS Code
+- What I asked for: Guide how to build vendor insights feature while keeping the current code.
+- What I kept, changed or rejected, and why: Add new files in src/features/vendor-insights and changed some of the codes in orders.js, VendorOrders.jsx and DashboardPage.jsx.
+- One thing the AI got wrong and how I fixed it: AI changed the variable's name with other name. I keep the current variable's name.
