@@ -14,6 +14,8 @@ import { Loading } from "../components/Status.jsx";
 import { VendorReviews } from "../features/rating-review/index.js";
 // Feature: Opening Hours and Sold Out — vendor hours editor
 import { VendorHoursEditor } from "../features/opening-hours-and-sold-out/index.js";
+// 2415531 - Feature: Vendor Insights
+import { VendorInsights } from "../features/vendor-insights/index.js";
 
 function DashboardPage() {
   const { user } = useAuth();
@@ -126,7 +128,10 @@ function DashboardPage() {
         </div>
       </div>
 
-      <VendorOrders ownerUid={user.uid} />
+      <VendorOrders vendorId={vendor.id} />
+
+      {/* 2415531 - Feature: Vendor Insights */}
+      <VendorInsights vendorId={vendor.id} />
 
       {/* Feature: Opening Hours and Sold Out — vendor sets opening hours */}
       <VendorHoursEditor vendor={vendor} />

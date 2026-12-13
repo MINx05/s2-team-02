@@ -1,7 +1,13 @@
+
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import MenuItemCard from "../components/MenuItemCard.jsx";
+
+// Mock FavouriteButton because these tests focus on MenuItemCard.
+vi.mock("../features/favourites/FavouriteButton.jsx", () => ({
+  default: () => null,
+}));
 
 const item = {
   id: "x1",
@@ -11,6 +17,7 @@ const item = {
   category: "Rice",
   available: true,
 };
+
 describe("MenuItemCard", () => {
   it("shows the name and the price with two decimals", () => {
     render(<MenuItemCard item={item} onAdd={() => {}} />);
@@ -19,17 +26,19 @@ describe("MenuItemCard", () => {
   });
 
   it("calls onAdd with the item when Add to cart is clicked", async () => {
-    const onAdd = vi.fn(); // a fake function that records its calls
+    const onAdd = vi.fn();
     render(<MenuItemCard item={item} onAdd={onAdd} />);
+
     await userEvent.click(screen.getByRole("button", { name: "Add to cart" }));
+
     expect(onAdd).toHaveBeenCalledWith(item);
   });
 
   it("disables the button when the item is sold out", () => {
-    // TODO 3: render with { ...item, available: false } and expect the 'Sold out' button toBeDisabled()
     render(
       <MenuItemCard item={{ ...item, available: false }} onAdd={() => {}} />,
     );
+
     expect(screen.getByRole("button", { name: "Sold out" })).toBeDisabled();
   });
 });

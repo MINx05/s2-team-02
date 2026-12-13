@@ -2,6 +2,11 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+    
+    // ── Feature: Favourites · owner 2419127 ──
+    match /users/{uid}/favourites/{favId} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
 
     // Shared helper: who owns this shop?
     function shopOwner(shopId) {
@@ -14,7 +19,7 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    // Feature: Opening Hours and Sold Out — admin check for vendor approval
+    // ── Feature: Opening Hours and Sold Out · owner 2413929 · admin check for vendor approval ──
     function isAdmin() {
       return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "admin";
     }
@@ -34,6 +39,7 @@ service cloud.firestore {
               request.resource.data.diff(resource.data).affectedKeys()
                 .hasOnly(["openTime", "closeTime"])
               ||
+
               // ── Feature: Queue Estimator · owner 2411193 ──
               (
                 request.resource.data.diff(resource.data).affectedKeys()
@@ -52,8 +58,38 @@ service cloud.firestore {
       }
     }
 
+    // ── Feature: Vendor Insights · owner 2415531 ──
     match /orders/{orderId} {
-      allow read, write: if true;
+      allow read: if signedIn()
+        && (
+          resource.data.studentUid == request.auth.uid
+          || (
+            resource.data.vendorId is string
+            && shopOwner(resource.data.vendorId) == request.auth.uid
+          )
+        );
+
+      allow create: if signedIn()
+        && request.resource.data.studentUid == request.auth.uid
+        && request.resource.data.vendorId is string
+        && request.resource.data.vendorOwnerUid == shopOwner(request.resource.data.vendorId);
+
+      allow update: if signedIn()
+        && (
+          (
+            resource.data.studentUid == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["pickupTime"])
+          )
+          || (
+            shopOwner(resource.data.vendorId) == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status"])
+            && request.resource.data.status
+              in ["Received", "Preparing", "Ready", "Collected"]
+          )
+        );
+
+      allow delete: if signedIn()
+        && resource.data.studentUid == request.auth.uid;
     }
 
     match /users/{userId} {
@@ -91,8 +127,7 @@ service cloud.firestore {
           "rating", "comment", "createdAt"
         ]);
 
-      // Only the vendor who owns the shop may reply, and may change
-      // nothing except the reply and its timestamp.
+      // Only the vendor who owns the shop may reply, and may change nothing except the reply and its timestamp.
       allow update: if signedIn()
         && shopOwner(resource.data.vendorId) == request.auth.uid
         && request.resource.data.diff(resource.data).affectedKeys()
