@@ -22,6 +22,6 @@ Live: https://s1-team-rahmah.web.app
 | Matric | Role | Shop | Feature | Branch | Folder |
 |2415531|Setup lead|Norazah's Restaurant|Vendor insights|feature-vendor-insights|src/features/vendor-insights|
 |2419127|Member|Lutfi's Personal Kafe|Favourites|feature-favourites|src/features/favourites|
-|2414181|Member|Pizza Party|Rating and reviews|feature-rating-review|---|
-|2411193|Member|Noon & Night Café|Queue estimator|feature-queue-estimator|---|
-|2413929|Member|Pasta Street|Opening hours and sold out|feature-opening-hour-and-sold-out|---|
+|2414181|Member|Pizza Party|Rating and reviews|feature-rating-review|src/features/rating-review|
+|2411193|Member|Noon & Night Café|Queue estimator|feature-queue-estimator|src/features/queue-estimator|
+|2413929|Member|Pasta Street|Opening hours and sold out|feature-opening-hour-and-sold-out|src/features/opening-hours-and-sold-out|
