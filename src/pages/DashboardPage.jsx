@@ -1,6 +1,8 @@
+
 import { Link } from "react-router";
 import { useAuth } from "../hooks/useAuth.js";
 import { useSubscription } from "../hooks/useSubscription.js";
+import { useEffect, useState } from "react";
 import {
   subscribeToMyVendor,
   setVendorOpen,
@@ -19,6 +21,40 @@ function DashboardPage() {
     user?.uid,
   ]);
 
+  const [prepMinutes, setPrepMinutes] = useState(12);
+  const [savingPrepTime, setSavingPrepTime] = useState(false);
+  const [prepMessage, setPrepMessage] = useState("");
+
+  useEffect(() => {
+    if (vendor) {
+      setPrepMinutes(vendor.prepMinutes ?? 12);
+      setPrepMessage("");
+    }
+  }, [vendor?.id, vendor?.prepMinutes]);
+
+  async function handleSavePrepTime() {
+    const minutes = Number(prepMinutes);
+
+    if (!Number.isInteger(minutes) || minutes <= 0) {
+      setPrepMessage("Please enter a valid positive whole number.");
+      return;
+    }
+
+    try {
+      setSavingPrepTime(true);
+      setPrepMessage("");
+
+      await setVendorPrepMinutes(vendor.id, minutes);
+
+      setPrepMessage("Preparation time updated successfully!");
+    } catch (error) {
+      console.error("Failed to update preparation time:", error);
+      setPrepMessage("Unable to save preparation time. Please try again.");
+    } finally {
+      setSavingPrepTime(false);
+    }
+  }
+
   if (loading) return <Loading />;
 
   if (!vendor)
@@ -31,34 +67,70 @@ function DashboardPage() {
   return (
     <section>
       <h2 className="section-title">{vendor.name} dashboard</h2>
-      <label>
-        <input
-          type="checkbox"
-          checked={vendor.isOpen}
-          onChange={(e) => setVendorOpen(vendor.id, e.target.checked)}
-        />{" "}
-        Open now
-      </label>
-      {/* Feature: Queue Estimator · owner 2411193 */}
-      <label>
-        Preparation time (minutes)
-        <input
-          type="number"
-          min="1"
-          step="1"
-          defaultValue={vendor.prepMinutes ?? 12}
-          onBlur={(e) => {
-            const minutes = Number(e.target.value);
 
-            if (Number.isInteger(minutes) && minutes > 0) {
-              setVendorPrepMinutes(vendor.id, minutes);
-            }
-          }}
-        />
-      </label>
+      {/* Dashboard settings */}
+      <div className="dashboard-settings-grid">
+        {/* Shop Status */}
+        <div className="dashboard-open-setting">
+          <h3>Shop Status</h3>
+          <label>
+            <input
+              type="checkbox"
+              checked={vendor.isOpen}
+              onChange={(e) => setVendorOpen(vendor.id, e.target.checked)}
+            />{" "}
+            Open now
+          </label>
+        </div>
+
+        {/* Feature: Queue Estimator · owner 2411193 */}
+        <div className="prep-time-card">
+          <div className="prep-time-info">
+            <h3>Preparation Time</h3>
+            <p>Set the estimated time needed to prepare one order.</p>
+          </div>
+
+          <label htmlFor="prep-time-input">
+            Preparation time (minutes)
+          </label>
+
+          <div className="prep-time-controls">
+            <input
+              id="prep-time-input"
+              className="prep-time-input"
+              type="number"
+              min="1"
+              step="1"
+              value={prepMinutes}
+              onChange={(e) => {
+                setPrepMinutes(e.target.value);
+                setPrepMessage("");
+              }}
+            />
+
+            <button
+              type="button"
+              className="prep-time-save-button"
+              onClick={handleSavePrepTime}
+              disabled={savingPrepTime}
+            >
+              {savingPrepTime ? "Saving..." : "Save Changes"}
+            </button>
+          </div>
+
+          {prepMessage && (
+            <p className="prep-time-message" role="status">
+              {prepMessage}
+            </p>
+          )}
+        </div>
+      </div>
+
       <VendorOrders ownerUid={user.uid} />
+
       {/* Feature: Opening Hours and Sold Out — vendor sets opening hours */}
       <VendorHoursEditor vendor={vendor} />
+
       <VendorReviews vendorId={vendor.id} canReply />
       <MenuManager vendorId={vendor.id} />
     </section>
