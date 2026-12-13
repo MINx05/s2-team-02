@@ -83,6 +83,10 @@ export async function approveVendor(vendor) {
 export const setVendorOpen = (vendorId, isOpen) =>
   updateDoc(doc(db, "vendors", vendorId), { isOpen });
 
+// Feature: Queue Estimator · owner 2411193
+export const setVendorPrepMinutes = (vendorId, prepMinutes) =>
+  updateDoc(doc(db, "vendors", vendorId), { prepMinutes });
+
 export async function addMenuItem(vendorId, item) {
   const ref = doc(collection(db, "vendors", vendorId, "menu"));
 
