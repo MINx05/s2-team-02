@@ -2,12 +2,16 @@
 # AI usage log
 
 ## 2413929 Opening hours and sold out
+- Tool(s): Claude
+- What I asked for: I ask Claude to assist me develop open hours and sold out features.
+New fix week 11: I ask AI why my updating open hours features is not displaying in the vendors properly and tell me what is the problems that needs to be fixed
 
-What you asked: I ask Claude to assist me develop open hours and sold out features.
+- What AI gave: Claude give me the codes and tell me where to update on main files. New fix week 11: Claude points me there is a problem on openHours string where the old data on vendors.json is used to display instead on firestore database
 
-What AI gave: Claude give me the codes and tell me where to update on main files.
+- What I kept, changed or rejected, and why: I change unnecessary feature such as double table and text because of redundancy
+New fix week 11: I updating the the features file of hours-service.js to change the format of saving the opening hours data and add new rules on firestore using the same data format so the data will use on new one instead the static data.
 
-What you changed: I change unnecessary feature such as double table and text because of redundancy
+- One thing the AI got wrong and how I fixed it: AI give me a code where the menu items for available and sold out list on seperate tables and I fix it by combining the 2 items on same list
 
 ## 241193 - Queue Estimator
 

@@ -37,7 +37,7 @@ service cloud.firestore {
                 .hasOnly(["isOpen"])
               ||
               request.resource.data.diff(resource.data).affectedKeys()
-                .hasOnly(["openTime", "closeTime"])
+                .hasOnly(["openTime", "closeTime", "openHours"])
               ||
 
               // ── Feature: Queue Estimator · owner 2411193 ──
