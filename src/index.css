@@ -711,9 +711,6 @@ a.card:hover {
   border-left: 3px solid var(--green);
 }
 
-
-
-
 /* Feature: Queue Estimator · owner 2411193 */
 
 /* Side-by-side dashboard settings */
@@ -835,4 +832,28 @@ a.card:hover {
   .prep-time-save-button {
     width: 100%;
   }
+}
+
+/* Group project v1.1: paste at the end of src/index.css */
+.offline-banner {
+  margin: 0;
+  padding: 0.6rem 1.5rem;
+  background: #fff7e0;
+  color: #5c4300;
+  border-bottom: 1px solid #e0a800;
+  font-size: 0.9rem;
+}
+.pending-note {
+  margin: 0.4rem 0 0;
+  padding: 0.3rem 0.6rem;
+  border-radius: 8px;
+  background: #fff7e0;
+  color: #5c4300;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.cache-note {
+  margin: 0.25rem 0 0.75rem;
+  color: #5c4300;
+  font-size: 0.85rem;
 }
