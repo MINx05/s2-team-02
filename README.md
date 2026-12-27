@@ -12,10 +12,12 @@ Live: https://s2-team-02.web.app
 
 ## Offline behaviour (v1.1)
 
-| What                             | Handled by       | Strategy / behaviour        | Owner   |
-| -------------------------------- | ---------------- | --------------------------- | ------- |
-| App shell (HTML, JS, CSS, icons) | Precache         | Precache                    | 2419127 |
-| Page URLs (/vendor/:id, /orders) | navigateFallback | index.html                  | 2419127 |
-| /\_\_/auth/ (Google sign-in)     | Denylist         | Network only                | 2419127 |
-| Menu photos                      | menu-images      | CacheFirst                  | 2419127 |
-| Firestore data                   | Firestore cache  | Cached reads, queued writes | 2419127 |
+| What                             | Handled by       | Strategy / behaviour                         | Owner   |
+| -------------------------------- | ---------------- | -------------------------------------------- | ------- |
+| App shell (HTML, JS, CSS, icons) | Precache         | Precache                                     | 2419127 |
+| Page URLs (/vendor/:id, /orders) | navigateFallback | index.html                                   | 2419127 |
+| /\_\_/auth/ (Google sign-in)     | Denylist         | Network only                                 | 2419127 |
+| Menu photos                      | menu-images      | CacheFirst                                   | 2419127 |
+| Firestore data                   | Firestore cache  | Cached reads, queued writes                  | 2419127 |
+| Favourites data file             | favourites-data  | StaleWhileRevalidate                         | 2419127 |
+| Favourites screen                | Firestore cache  | Saved copy; saves queued ("Waiting to send") | 2419127 |

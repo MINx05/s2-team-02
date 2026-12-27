@@ -52,7 +52,11 @@ export default defineConfig({
           // ── Feature: Vendor insights · owner 2415531 ──
 
           // ── Feature: Favourites · owner 2419127 ──
-
+          {
+            urlPattern: ({ url }) => url.pathname === "/data/favourites.json",
+            handler: "StaleWhileRevalidate",
+            options: { cacheName: "favourites-data" },
+          },
           // ── Feature: Rating and reviews · owner 2414181 ──
 
           // ── Feature: Queue estimator · owner 2411193 ──
